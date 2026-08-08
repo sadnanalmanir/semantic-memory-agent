@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "semantic-memory-agent"
+version = "0.1.0"
+description = "Agents with RDF/OWL semantic memory for long-term planning and explainability"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "Sadnan Al Manir", email = "sadnanalmanir@gmail.com" },
+]
+keywords = [
+  "agents",
+  "semantic-memory",
+  "RDF",
+  "OWL",
+  "SPARQL",
+  "AGSMO",
+  "planning",
+  "provenance",
+]
+dependencies = [
+  "rdflib>=7.1.0",
+  "openai>=1.60.0",
+  "python-dotenv>=1.0.0",
+  "rich>=13.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sadnanalmanir/semantic-memory-agent"
+Repository = "https://github.com/sadnanalmanir/semantic-memory-agent"
+Issues = "https://github.com/sadnanalmanir/semantic-memory-agent/issues"
+Changelog = "https://github.com/sadnanalmanir/semantic-memory-agent/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.9.0",
+]
+
+[project.scripts]
+semantic-memory-agent = "semantic_memory_agent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semantic_memory_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

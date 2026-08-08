@@ -1,0 +1,104 @@
+{
+  "@context": "https://w3id.org/codemeta/3.1",
+  "@type": "SoftwareSourceCode",
+  "name": "semantic-memory-agent",
+  "identifier": "semantic-memory-agent",
+  "description": "Long-term agent memory as an RDF/OWL knowledge graph: goals, actions, outcomes, and constraints queryable with SPARQL, with multi-step planning, provenance, and an optional tool-calling agent. Uses the Agent Semantic Memory Ontology (AGSMO).",
+  "version": "0.1.0",
+  "softwareVersion": "0.1.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/sadnanalmanir/semantic-memory-agent",
+  "issueTracker": "https://github.com/sadnanalmanir/semantic-memory-agent/issues",
+  "url": "https://github.com/sadnanalmanir/semantic-memory-agent",
+  "readme": "https://github.com/sadnanalmanir/semantic-memory-agent/blob/main/README.md",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "runtimePlatform": "Python 3.11+",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Artificial Intelligence / Knowledge Graphs",
+  "keywords": [
+    "agents",
+    "semantic memory",
+    "RDF",
+    "OWL",
+    "ontology",
+    "AGSMO",
+    "SPARQL",
+    "knowledge graph",
+    "planning",
+    "provenance",
+    "PROV-O",
+    "LLM tools"
+  ],
+  "dateCreated": "2026-08-07",
+  "dateModified": "2026-08-08",
+  "datePublished": "2026-08-08",
+  "isAccessibleForFree": true,
+  "developmentStatus": "https://www.repostatus.org/#wip",
+  "copyrightHolder": {
+    "@type": "Person",
+    "givenName": "Sadnan",
+    "familyName": "Al Manir",
+    "email": "sadnanalmanir@gmail.com"
+  },
+  "copyrightYear": 2026,
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Sadnan",
+      "familyName": "Al Manir",
+      "email": "sadnanalmanir@gmail.com"
+    }
+  ],
+  "maintainer": [
+    {
+      "@type": "Person",
+      "givenName": "Sadnan",
+      "familyName": "Al Manir",
+      "email": "sadnanalmanir@gmail.com"
+    }
+  ],
+  "softwareRequirements": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "rdflib",
+      "version": ">=7.1.0"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "openai",
+      "version": ">=1.60.0"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "python-dotenv",
+      "version": ">=1.0.0"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "rich",
+      "version": ">=13.9.0"
+    }
+  ],
+  "softwareSuggestions": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "pytest",
+      "version": ">=8.3.0"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ruff",
+      "version": ">=0.9.0"
+    }
+  ],
+  "releaseNotes": "0.1.0: first public release — SemanticMemory with AGSMO dual-edge writes, multi-step planning, explainability, offline demos, and optional SpaceXAI agent.",
+  "relatedLink": [
+    "https://github.com/sadnanalmanir/agsmo",
+    "https://sadnanalmanir.github.io/agsmo/",
+    "https://codemeta.github.io/",
+    "https://www.w3.org/TR/rdf11-concepts/",
+    "https://www.w3.org/TR/prov-o/"
+  ]
+}
