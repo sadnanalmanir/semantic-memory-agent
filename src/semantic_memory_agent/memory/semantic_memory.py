@@ -688,6 +688,37 @@ class SemanticMemory:
     def triple_count(self) -> int:
         return len(self.graph)
 
+    def export_graph_document(
+        self,
+        *,
+        title: str | None = None,
+        source: str | None = None,
+    ) -> dict[str, Any]:
+        """Export instance data as Graph Document 1.0 (for semantic-memory-viewer).
+
+        See the viewer contract: schemaVersion ``1.0``, dual edges with
+        ``role`` primary/inverse, open ``attributes`` bags for future metadata.
+        """
+        from semantic_memory_agent.graph_export import graph_to_document
+
+        src = source
+        if src is None and self.store_path is not None:
+            src = str(self.store_path)
+        return graph_to_document(self.graph, title=title, source=src)
+
+    def save_graph_document(
+        self,
+        path: str | Path,
+        *,
+        title: str | None = None,
+        source: str | None = None,
+    ) -> Path:
+        """Export Graph Document 1.0 JSON to ``path``."""
+        from semantic_memory_agent.graph_export import write_graph_document
+
+        doc = self.export_graph_document(title=title, source=source)
+        return write_graph_document(doc, path)
+
     def _maybe_save(self) -> None:
         if self.store_path:
             self.save(self.store_path)

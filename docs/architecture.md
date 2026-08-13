@@ -192,7 +192,20 @@ Principle: **planning correctness must be testable without an API key.**
 - Vocabulary: vendored **AGSMO** (`https://w3id.org/agsmo/ns#`, dual-edge writer contract); not materials-science ASMO
 - Public surface intended for importers: see `__all__` in `__init__.py`
 
-## 10. Related docs
+## 10. Graph Document export (viewer bridge)
+
+`SemanticMemory.export_graph_document()` builds **Graph Document schemaVersion 1.0**
+JSON for [semantic-memory-viewer](https://github.com/sadnanalmanir/semantic-memory-viewer)
+(see that repo’s `docs/CONTRACT.md`). Implementation: `graph_export.py`.
+
+- Instance nodes only (Agent, Goal, SubGoal, Action, Outcome, Constraint, Episode)
+- Dual AGSMO edges with `role` `primary` / `inverse`
+- Datatype properties in `summary` + open `attributes`
+- Episode membership as `groups`
+
+CLI: `export-graph`.
+
+## 11. Related docs
 
 | Doc | Role |
 |-----|------|

@@ -53,6 +53,26 @@ def cmd_summary(args: argparse.Namespace) -> None:
         print(f"Store: {store}")
 
 
+def cmd_export_graph(args: argparse.Namespace) -> None:
+    """Export Graph Document 1.0 JSON for semantic-memory-viewer."""
+    root = _project_root()
+    store = Path(args.store) if args.store else root / "data" / "memory.ttl"
+    ontology = root / "ontology" / "agsmo.ttl"
+    out = Path(args.output)
+    memory = SemanticMemory(
+        ontology_path=ontology,
+        store_path=store if store.exists() else None,
+    )
+    if store.exists() and memory.store_path is None:
+        memory.load(store)
+    path = memory.save_graph_document(
+        out,
+        title=args.title,
+        source=str(store) if store.exists() else None,
+    )
+    print(f"Wrote Graph Document 1.0 → {path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="semantic-memory-agent",
@@ -80,6 +100,24 @@ def main() -> None:
     p_sum = sub.add_parser("summary", help="Print memory summary from store")
     p_sum.add_argument("--store", default=None)
     p_sum.set_defaults(func=cmd_summary)
+
+    p_export = sub.add_parser(
+        "export-graph",
+        help="Export Graph Document 1.0 JSON for semantic-memory-viewer",
+    )
+    p_export.add_argument(
+        "--store",
+        default=None,
+        help="Path to Turtle memory store (default: data/memory.ttl)",
+    )
+    p_export.add_argument(
+        "-o",
+        "--output",
+        default="data/memory.graph.json",
+        help="Output JSON path (default: data/memory.graph.json)",
+    )
+    p_export.add_argument("--title", default=None, help="Optional document title")
+    p_export.set_defaults(func=cmd_export_graph)
 
     args = parser.parse_args()
     args.func(args)
