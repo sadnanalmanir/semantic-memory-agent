@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 while pre-1.0 (0.x may still refine APIs; prefer additive changes).
 
+## Unreleased
+
+### Changed
+
+- **`get_active_goals(roots_only=True)`** by default — only root `Goal`s (not plan `SubGoal`s).
+  Pass `roots_only=False` for the previous all-active behaviour.
+- `memory_summary` / agent `list_active_goals` use root goals only
+
+### Added
+
+- **Strict ID checks** on write APIs:
+  - Unknown goal / action / episode → `ValueError`
+  - Duplicate goal / action / outcome id → `ValueError`
+  - Invalid status string → `ValueError`
+- Public constant `GOAL_STATUSES`
+
 ## [0.1.0] — 2026-08-08
 
 First public release.
