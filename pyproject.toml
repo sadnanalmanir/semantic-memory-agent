@@ -22,11 +22,9 @@ keywords = [
   "planning",
   "provenance",
 ]
+# Core: offline SemanticMemory + planning (no LLM SDK).
 dependencies = [
   "rdflib>=7.1.0",
-  "openai>=1.60.0",
-  "python-dotenv>=1.0.0",
-  "rich>=13.9.0",
 ]
 
 [project.urls]
@@ -36,9 +34,18 @@ Issues = "https://github.com/sadnanalmanir/semantic-memory-agent/issues"
 Changelog = "https://github.com/sadnanalmanir/semantic-memory-agent/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
+# SpaceXAI / xAI tool-calling agent, .env loading, Rich CLI/demos
+agent = [
+  "openai>=1.60.0",
+  "python-dotenv>=1.0.0",
+  "rich>=13.9.0",
+]
 dev = [
   "pytest>=8.3.0",
   "ruff>=0.9.0",
+  "openai>=1.60.0",
+  "python-dotenv>=1.0.0",
+  "rich>=13.9.0",
 ]
 
 [project.scripts]

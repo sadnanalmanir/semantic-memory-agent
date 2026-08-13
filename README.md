@@ -29,15 +29,17 @@ Not [ASMO](https://ocdo.github.io/asmo/) (materials science).
 | [docs/planning.md](docs/planning.md) | Multi-step planning API and agent protocol |
 | [docs/ontology.md](docs/ontology.md) | AGSMO vocabulary as used by this library |
 | [docs/design-decisions.md](docs/design-decisions.md) | Design decisions and trade-offs |
+| [docs/API.md](docs/API.md) | Public API freeze notes (0.1.x) |
 | [docs/roadmap.md](docs/roadmap.md) | Product roadmap (library → scale) |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Requirements
 
 - Python **3.11+**
-- Runtime: RDFLib, OpenAI SDK (agent), python-dotenv, Rich
+- **Core:** RDFLib only (memory + planning, offline)
+- **Optional `[agent]`:** OpenAI SDK, python-dotenv, Rich (chat agent + demos)
 
-The memory layer is pure RDFLib and runs **offline**. LLM features need `XAI_API_KEY` ([console.x.ai](https://console.x.ai)).
+LLM features need `XAI_API_KEY` ([console.x.ai](https://console.x.ai)).
 
 ## Install
 
@@ -46,8 +48,18 @@ git clone https://github.com/sadnanalmanir/semantic-memory-agent.git
 cd semantic-memory-agent
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
+
+# Memory + planning only
+pip install -e .
+
+# Development (tests + agent extras)
 pip install -e ".[dev]"
+
+# Or production install with LLM agent
+pip install 'semantic-memory-agent[agent]'
 ```
+
+Public API notes for integrators: [docs/API.md](docs/API.md).
 
 ## Quick start
 

@@ -29,14 +29,23 @@ def cmd_plan_demo(_args: argparse.Namespace) -> None:
 
 
 def cmd_chat(args: argparse.Namespace) -> None:
-    """Interactive agent chat (requires XAI_API_KEY)."""
-    from semantic_memory_agent.agent.agent import MemoryAgent
+    """Interactive agent chat (requires XAI_API_KEY and ``[agent]`` extra)."""
+    try:
+        from semantic_memory_agent.agent.agent import MemoryAgent
+    except ImportError as exc:
+        raise SystemExit(
+            "Chat requires the agent extra: pip install 'semantic-memory-agent[agent]'\n"
+            f"({exc})"
+        ) from exc
 
     root = _project_root()
     store = Path(args.store) if args.store else root / "data" / "memory.ttl"
     ontology = root / "ontology" / "agsmo.ttl"
     memory = SemanticMemory(ontology_path=ontology, store_path=store)
-    agent = MemoryAgent(memory, episode_description="cli chat session")
+    try:
+        agent = MemoryAgent(memory, episode_description="cli chat session")
+    except ImportError as exc:
+        raise SystemExit(str(exc)) from exc
     agent.chat_loop()
 
 
