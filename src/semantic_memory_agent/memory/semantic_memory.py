@@ -21,6 +21,8 @@ DEFAULT_ONTOLOGY = (
     Path(__file__).resolve().parents[3] / "ontology" / "agsmo.ttl"
 )
 
+GOAL_STATUSES = frozenset({"active", "completed", "failed", "abandoned"})
+
 
 def _now() -> datetime:
     return datetime.now(UTC)
@@ -117,9 +119,25 @@ class SemanticMemory:
         """Add a goal (or subgoal) and optional constraints. Returns goal id.
 
         Parent links use dual edges ``hasSubGoal`` / ``subGoalOf`` (AGSMO 0.2).
+
+        Raises
+        ------
+        ValueError
+            Invalid status, unknown parent/episode, or goal id already in use.
         """
+        if status not in GOAL_STATUSES:
+            raise ValueError(
+                f"Invalid goal status {status!r}; expected one of {sorted(GOAL_STATUSES)}"
+            )
+        if parent_goal_id is not None:
+            self._require_goal(parent_goal_id)
+        if episode_id is not None:
+            self._require_episode(episode_id)
+
         gid = goal_id or uuid4().hex[:12]
         uri = _uri("goal", gid)
+        if self._goal_uri_exists(uri):
+            raise ValueError(f"Goal id already exists: {gid!r}")
         kind = MEM.SubGoal if parent_goal_id else MEM.Goal
 
         self.graph.add((uri, RDF.type, kind))
@@ -143,6 +161,8 @@ class SemanticMemory:
 
     def add_constraint(self, description: str, *, goal_id: str | None = None) -> str:
         """Add a constraint; optionally attach it to a goal (dual hasConstraint/constrains)."""
+        if goal_id is not None:
+            self._require_goal(goal_id)
         cid = uuid4().hex[:12]
         uri = _uri("constraint", cid)
         self.graph.add((uri, RDF.type, MEM.Constraint))
@@ -169,9 +189,21 @@ class SemanticMemory:
 
         Writes dual edges: performedBy/performs, achievedBy/achieves,
         partOfEpisode/includes (AGSMO 0.2).
+
+        Raises
+        ------
+        ValueError
+            Unknown goal/episode, or action id already in use.
         """
+        if goal_id is not None:
+            self._require_goal(goal_id)
+        if episode_id is not None:
+            self._require_episode(episode_id)
+
         aid = action_id or uuid4().hex[:12]
         uri = _uri("action", aid)
+        if self._action_uri_exists(uri):
+            raise ValueError(f"Action id already exists: {aid!r}")
         agent = self._ensure_agent(agent_id or self.agent_id)
 
         self.graph.add((uri, RDF.type, MEM.Action))
@@ -209,9 +241,17 @@ class SemanticMemory:
         """Record the outcome of an action. Returns outcome id.
 
         Writes dual edges ``hasOutcome`` / ``outcomeOf`` (AGSMO 0.2).
+
+        Raises
+        ------
+        ValueError
+            Unknown ``action_id`` or outcome id already in use.
         """
+        self._require_action(action_id)
         oid = outcome_id or uuid4().hex[:12]
         uri = _uri("outcome", oid)
+        if (uri, RDF.type, MEM.Outcome) in self.graph:
+            raise ValueError(f"Outcome id already exists: {oid!r}")
         action = _uri("action", action_id)
 
         self.graph.add((uri, RDF.type, MEM.Outcome))
@@ -228,8 +268,18 @@ class SemanticMemory:
         return oid
 
     def set_goal_status(self, goal_id: str, status: str) -> None:
-        """Update goal status (active, completed, failed, abandoned)."""
-        uri = _uri("goal", goal_id)
+        """Update goal status (active, completed, failed, abandoned).
+
+        Raises
+        ------
+        ValueError
+            Unknown goal id or invalid status string.
+        """
+        if status not in GOAL_STATUSES:
+            raise ValueError(
+                f"Invalid goal status {status!r}; expected one of {sorted(GOAL_STATUSES)}"
+            )
+        uri = self._require_goal(goal_id)
         # Remove previous status literals
         for _, _, old in list(self.graph.triples((uri, MEM.status, None))):
             self.graph.remove((uri, MEM.status, old))
@@ -345,10 +395,17 @@ class SemanticMemory:
         - all completed → parent ``completed``
         - any failed → parent ``failed``
         - otherwise (e.g. all abandoned) → parent ``abandoned``
-        """
-        if status not in {"completed", "failed", "abandoned", "active"}:
-            raise ValueError(f"Invalid status: {status}")
 
+        Raises
+        ------
+        ValueError
+            Unknown subgoal id or invalid status.
+        """
+        if status not in GOAL_STATUSES:
+            raise ValueError(
+                f"Invalid status {status!r}; expected one of {sorted(GOAL_STATUSES)}"
+            )
+        self._require_goal(subgoal_id)
         self.set_goal_status(subgoal_id, status)
         result: dict[str, Any] = {
             "subgoal_id": subgoal_id,
@@ -472,13 +529,29 @@ class SemanticMemory:
             rows.append(binding)
         return rows
 
-    def get_active_goals(self) -> list[dict[str, str]]:
-        """Return goals with status 'active'."""
+    def get_active_goals(self, *, roots_only: bool = True) -> list[dict[str, str]]:
+        """Return goals with status ``active``.
+
+        Parameters
+        ----------
+        roots_only:
+            If True (default), only root ``Goal`` instances (not ``SubGoal`` plan
+            steps). If False, include active subgoals as well (legacy behaviour).
+        """
+        if roots_only:
+            type_filter = """
+          ?g a agsmo:Goal .
+          FILTER NOT EXISTS { ?g a agsmo:SubGoal }
+            """
+        else:
+            type_filter = """
+          ?g a ?type .
+          FILTER(?type = agsmo:Goal || ?type = agsmo:SubGoal)
+            """
         sparql = f"""
         PREFIX agsmo: <{ONTOLOGY_NS}>
         SELECT ?id ?description ?status ?timestamp WHERE {{
-          ?g a ?type .
-          FILTER(?type = agsmo:Goal || ?type = agsmo:SubGoal)
+          {type_filter}
           ?g agsmo:description ?description ;
              agsmo:status ?status .
           OPTIONAL {{ ?g agsmo:timestamp ?timestamp }}
@@ -625,7 +698,7 @@ class SemanticMemory:
 
     def memory_summary(self) -> str:
         """Compact text summary for injection into an agent system prompt."""
-        active = self.get_active_goals()
+        active = self.get_active_goals(roots_only=True)
         recent = self.recent_actions(5)
         lines = ["## Semantic Memory Summary"]
         if active:
@@ -695,6 +768,34 @@ class SemanticMemory:
     # ------------------------------------------------------------------
     # Internals
     # ------------------------------------------------------------------
+
+    def _goal_uri_exists(self, uri: URIRef) -> bool:
+        types = set(self.graph.objects(uri, RDF.type))
+        return bool(types.intersection({MEM.Goal, MEM.SubGoal}))
+
+    def _action_uri_exists(self, uri: URIRef) -> bool:
+        return (uri, RDF.type, MEM.Action) in self.graph
+
+    def _require_goal(self, goal_id: str) -> URIRef:
+        uri = _uri("goal", goal_id)
+        if not self._goal_uri_exists(uri):
+            raise ValueError(f"Unknown goal id: {goal_id!r}")
+        return uri
+
+    def _require_action(self, action_id: str) -> URIRef:
+        uri = _uri("action", action_id)
+        if not self._action_uri_exists(uri):
+            raise ValueError(f"Unknown action id: {action_id!r}")
+        return uri
+
+    def _require_episode(self, episode_id: str) -> URIRef:
+        uri = _uri("episode", episode_id)
+        if (uri, RDF.type, MEM.Episode) in self.graph:
+            return uri
+        raise ValueError(
+            f"Unknown episode id: {episode_id!r}. "
+            "Call start_episode(...) first or omit episode_id."
+        )
 
     @staticmethod
     def _serialize_term(term: Any) -> str:

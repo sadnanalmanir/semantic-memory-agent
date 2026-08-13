@@ -171,6 +171,8 @@ These limits are acceptable for a library MVP and single-user CLI. Scale roadmap
 | Concern | Current behavior |
 |---------|------------------|
 | SPARQL from tools | **SELECT only**; update verbs rejected; result rows capped |
+| Unknown ids on write | **`ValueError`** (goal / action / episode / duplicate ids / bad status) |
+| Active goals listing | **Root goals only** by default (`get_active_goals(roots_only=True)`) |
 | Arbitrary code | Tools only call `SemanticMemory` methods |
 | LLM hallucinations about history | Mitigated by requiring tool use + explain from graph (soft; model can still ignore) |
 | Secrets | API key via env / `.env`; never stored in the graph by this library |

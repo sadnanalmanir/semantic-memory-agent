@@ -136,6 +136,7 @@ def test_create_plan_validation(mem: SemanticMemory) -> None:
 
 
 def test_tools_create_plan_and_progress(mem: SemanticMemory) -> None:
+    eid = mem.start_episode("tool test episode")
     raw = run_memory_tool(
         mem,
         "create_plan",
@@ -144,7 +145,7 @@ def test_tools_create_plan_and_progress(mem: SemanticMemory) -> None:
             "subgoals": ["One", "Two"],
             "constraints": ["Be brief"],
         },
-        episode_id="ep1",
+        episode_id=eid,
     )
     plan = json.loads(raw)
     assert plan["goal_id"]

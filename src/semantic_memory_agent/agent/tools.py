@@ -353,7 +353,8 @@ def run_memory_tool(
             return json.dumps({"goal_id": gid, "status": "active"})
 
         if name == "list_active_goals":
-            return json.dumps(memory.get_active_goals(), indent=2)
+            # Root plans only — subgoals appear under plan_progress / next_open_step
+            return json.dumps(memory.get_active_goals(roots_only=True), indent=2)
 
         if name == "record_action":
             aid = memory.add_action(
