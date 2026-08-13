@@ -47,6 +47,24 @@ semantic-memory-agent = "semantic_memory_agent.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/semantic_memory_agent"]
 
+# Ensure AGSMO Turtle ships inside the wheel (not only in the git repo root).
+[tool.hatch.build.targets.wheel.force-include]
+"src/semantic_memory_agent/ontology/agsmo.ttl" = "semantic_memory_agent/ontology/agsmo.ttl"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/ontology",
+  "/tests",
+  "/examples",
+  "/docs",
+  "/README.md",
+  "/LICENSE",
+  "/CHANGELOG.md",
+  "/codemeta.json",
+  "/pyproject.toml",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

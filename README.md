@@ -144,7 +144,8 @@ semantic-memory-agent/
 ├── LICENSE                   # MIT
 ├── codemeta.json
 ├── pyproject.toml
-├── ontology/agsmo.ttl        # Vendored AGSMO (canonical: sadnanalmanir/agsmo)
+├── ontology/agsmo.ttl        # Mirror of packaged AGSMO (see src/.../ontology/)
+├── src/semantic_memory_agent/ontology/agsmo.ttl  # Shipped in the wheel
 ├── docs/                     # Architecture, planning, ontology, decisions, roadmap
 ├── src/semantic_memory_agent/
 │   ├── memory/               # SemanticMemory (graph API)
@@ -177,7 +178,7 @@ Guiding principle: **library-first** and planning correctness before multi-tenan
 | Namespace | `https://w3id.org/agsmo/ns#` |
 | Vendored ontology version | 0.2.0 (dual-edge writer contract) |
 | Prefix | `agsmo` |
-| Vendored file | [`ontology/agsmo.ttl`](ontology/agsmo.ttl) |
+| Packaged file | [`src/semantic_memory_agent/ontology/agsmo.ttl`](src/semantic_memory_agent/ontology/agsmo.ttl) |
 | Canonical project | [sadnanalmanir/agsmo](https://github.com/sadnanalmanir/agsmo) |
 | Docs site | [sadnanalmanir.github.io/agsmo](https://sadnanalmanir.github.io/agsmo/) |
 

@@ -14,12 +14,16 @@ from uuid import uuid4
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, PROV, RDF, RDFS, XSD
 
-# Formal Agent Semantic Memory Ontology (AGSMO) — see ontology/agsmo.ttl
+from semantic_memory_agent.resources import (
+    OntologyNotFoundError,
+    default_ontology_path,
+    require_ontology_file,
+)
+
+# Formal Agent Semantic Memory Ontology (AGSMO) — packaged at
+# semantic_memory_agent/ontology/agsmo.ttl (also mirrored at repo ontology/).
 ONTOLOGY_NS = "https://w3id.org/agsmo/ns#"
 MEM = Namespace(ONTOLOGY_NS)
-DEFAULT_ONTOLOGY = (
-    Path(__file__).resolve().parents[3] / "ontology" / "agsmo.ttl"
-)
 
 
 def _now() -> datetime:
@@ -53,7 +57,10 @@ class SemanticMemory:
         store_path: str | Path | None = None,
         agent_id: str = "default-agent",
     ) -> None:
-        self.ontology_path = Path(ontology_path or DEFAULT_ONTOLOGY)
+        if ontology_path is None:
+            self.ontology_path = default_ontology_path()
+        else:
+            self.ontology_path = require_ontology_file(ontology_path)
         self.store_path = Path(store_path) if store_path else None
         self.agent_id = agent_id
 
@@ -64,8 +71,10 @@ class SemanticMemory:
         self.graph.bind("owl", OWL)
         self.graph.bind("rdfs", RDFS)
 
-        if self.ontology_path.exists():
-            self.graph.parse(self.ontology_path, format="turtle")
+        # Always load TBox — fail loudly if the file vanished after resolution
+        if not self.ontology_path.is_file():
+            raise OntologyNotFoundError(f"Ontology file not found: {self.ontology_path}")
+        self.graph.parse(self.ontology_path, format="turtle")
 
         if self.store_path and self.store_path.exists():
             self.graph.parse(self.store_path, format="turtle")
