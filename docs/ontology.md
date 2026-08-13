@@ -12,7 +12,8 @@ separate project; this library **vendors** a copy for offline use.
 | **Ontology version** | **0.2.0** (independent of this library’s package version **0.1.0**) |
 | **Prefix** | `agsmo` |
 | **Alignment** | [W3C PROV-O](https://www.w3.org/TR/prov-o/) |
-| **Vendored file** | [`ontology/agsmo.ttl`](../ontology/agsmo.ttl) |
+| **Vendored file (package / wheel)** | [`src/semantic_memory_agent/ontology/agsmo.ttl`](../src/semantic_memory_agent/ontology/agsmo.ttl) |
+| **Repo mirror (docs)** | [`ontology/agsmo.ttl`](../ontology/agsmo.ttl) |
 | **Canonical repository** | [github.com/sadnanalmanir/agsmo](https://github.com/sadnanalmanir/agsmo) |
 | **HTML docs (WIDOCO/LODE)** | [sadnanalmanir.github.io/agsmo](https://sadnanalmanir.github.io/agsmo/) |
 | **License (ontology)** | MIT (see AGSMO repo) |
@@ -29,7 +30,7 @@ separate project; this library **vendors** a copy for offline use.
 | SHACL shapes (instance validation) | `agsmo/shapes/agsmo-shapes.ttl` |
 | Bad vs good anti-patterns | `agsmo/examples/anti-patterns/` |
 | Python write/read API that emits AGSMO instance data | **This library** (`SemanticMemory`) |
-| Copy used at runtime | This repo: `ontology/agsmo.ttl` (keep in sync with AGSMO releases) |
+| Copy used at runtime | Packaged: `semantic_memory_agent/ontology/agsmo.ttl` (wheel); mirror at repo `ontology/` |
 
 Python constants:
 
@@ -202,8 +203,9 @@ Gitignored `data/*.ttl` demo stores are disposable: delete and re-run demos afte
 **How to refresh the vendored copy** (from a sibling checkout of AGSMO):
 
 ```bash
-cp ../agsmo/ontology/agsmo.ttl ontology/agsmo.ttl
-# then run: pytest tests/test_ontology.py -q
+cp ../agsmo/ontology/agsmo.ttl src/semantic_memory_agent/ontology/agsmo.ttl
+cp src/semantic_memory_agent/ontology/agsmo.ttl ontology/agsmo.ttl
+# then run: pytest tests/test_resources.py tests/test_ontology.py -q
 ```
 
 ---

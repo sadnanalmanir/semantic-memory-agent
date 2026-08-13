@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 from semantic_memory_agent.memory.semantic_memory import SemanticMemory
+from semantic_memory_agent.resources import default_ontology_path
 
 
 def _project_root() -> Path:
@@ -34,8 +35,7 @@ def cmd_chat(args: argparse.Namespace) -> None:
 
     root = _project_root()
     store = Path(args.store) if args.store else root / "data" / "memory.ttl"
-    ontology = root / "ontology" / "agsmo.ttl"
-    memory = SemanticMemory(ontology_path=ontology, store_path=store)
+    memory = SemanticMemory(ontology_path=default_ontology_path(), store_path=store)
     agent = MemoryAgent(memory, episode_description="cli chat session")
     agent.chat_loop()
 
@@ -43,8 +43,10 @@ def cmd_chat(args: argparse.Namespace) -> None:
 def cmd_summary(args: argparse.Namespace) -> None:
     root = _project_root()
     store = Path(args.store) if args.store else root / "data" / "memory.ttl"
-    ontology = root / "ontology" / "agsmo.ttl"
-    memory = SemanticMemory(ontology_path=ontology, store_path=store if store.exists() else None)
+    memory = SemanticMemory(
+        ontology_path=default_ontology_path(),
+        store_path=store if store.exists() else None,
+    )
     if store.exists() and memory.store_path is None:
         memory.load(store)
     print(memory.memory_summary())
