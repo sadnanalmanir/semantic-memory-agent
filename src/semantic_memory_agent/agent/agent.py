@@ -1,21 +1,28 @@
-"""ReAct-style agent that reads and writes semantic (RDF) memory."""
+"""ReAct-style agent that reads and writes semantic (RDF) memory.
+
+Requires optional extra: ``pip install 'semantic-memory-agent[agent]'``
+(openai, python-dotenv, rich).
+"""
 
 from __future__ import annotations
 
 import json
 import os
-from typing import Any
-
-from dotenv import load_dotenv
-from openai import OpenAI
+from typing import TYPE_CHECKING, Any
 
 from semantic_memory_agent.agent.tools import MEMORY_TOOLS, run_memory_tool
 from semantic_memory_agent.memory.semantic_memory import SemanticMemory
 
-load_dotenv()
+if TYPE_CHECKING:
+    from openai import OpenAI
 
 DEFAULT_MODEL = os.getenv("XAI_MODEL", "grok-4.5")
 DEFAULT_BASE_URL = os.getenv("XAI_BASE_URL", "https://api.x.ai/v1")
+
+_AGENT_EXTRA_HINT = (
+    "LLM agent dependencies are not installed. "
+    "Install with: pip install 'semantic-memory-agent[agent]'"
+)
 
 SYSTEM_PROMPT = """You are a planning agent with long-term semantic memory stored as an RDF knowledge graph.
 
@@ -41,7 +48,21 @@ SYSTEM_PROMPT = """You are a planning agent with long-term semantic memory store
 """
 
 
+def _load_agent_deps() -> None:
+    """Import optional agent stack; raise a clear error if missing."""
+    try:
+        import dotenv  # noqa: F401
+        import openai  # noqa: F401
+    except ImportError as exc:
+        raise ImportError(_AGENT_EXTRA_HINT) from exc
+
+
 def make_client() -> OpenAI:
+    _load_agent_deps()
+    from dotenv import load_dotenv
+    from openai import OpenAI
+
+    load_dotenv()
     api_key = os.getenv("XAI_API_KEY")
     if not api_key or api_key == "your-key-here":
         raise SystemExit(
@@ -135,7 +156,10 @@ class MemoryAgent:
 
     def chat_loop(self) -> None:
         """Simple REPL for interactive use."""
-        from rich.console import Console
+        try:
+            from rich.console import Console
+        except ImportError as exc:
+            raise ImportError(_AGENT_EXTRA_HINT) from exc
 
         console = Console()
         console.print(

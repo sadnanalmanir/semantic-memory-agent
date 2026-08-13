@@ -51,8 +51,8 @@ This project adds a third layer: **semantic memory** — a small knowledge graph
 |-------|----------------|------------------|
 | `SemanticMemory` | RDFLib, ontology file | LLM, network, agent |
 | `planning` | `SemanticMemory` | LLM, network |
-| `agent` | memory + tools + OpenAI client | (needs API key only for `chat`) |
-| CLI | all of the above | API key for offline commands |
+| `agent` | memory + tools + OpenAI client (`[agent]` extra) | (needs API key only for `chat`) |
+| CLI | core always; demos/chat need `[agent]` / Rich | API key for offline commands |
 
 This split is intentional: **the memory model is the product**; the agent is one consumer.
 

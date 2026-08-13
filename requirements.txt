@@ -1,5 +1,8 @@
-# Runtime dependencies (prefer: pip install -e ".[dev]")
+# Core runtime (memory + planning). Prefer: pip install -e ".[dev]"
 rdflib>=7.1.0
-openai>=1.60.0
-python-dotenv>=1.0.0
-rich>=13.9.0
+
+# Optional LLM agent + CLI demos:
+#   pip install 'semantic-memory-agent[agent]'
+# openai>=1.60.0
+# python-dotenv>=1.0.0
+# rich>=13.9.0

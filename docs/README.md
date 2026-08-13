@@ -8,24 +8,26 @@ The root [README](../README.md) covers install, demos, and a short API sample. T
 
 | Document | Audience | Contents |
 |----------|----------|----------|
+| [API.md](./API.md) | Integrators | Public API freeze notes for 0.1.x; install extras |
 | [architecture.md](./architecture.md) | Integrators, reviewers | Layers, packages, data model, runtime flows, limits |
 | [planning.md](./planning.md) | Application developers | Multi-step planning API, tools, roll-up rules, agent protocol |
-| [ontology.md](./ontology.md) | Ontology / KG users | AGSMO 0.1.0 as used here; vendoring; migration; SHACL/examples pointers |
+| [ontology.md](./ontology.md) | Ontology / KG users | AGSMO as used here; vendoring; migration; SHACL/examples pointers |
 | [design-decisions.md](./design-decisions.md) | Maintainers, design review | Numbered decisions (context, choice, trade-offs) |
 | [roadmap.md](./roadmap.md) | Product / planning | Phased path from library to multi-user scale |
 
 ## Suggested reading order
 
-1. **[architecture.md](./architecture.md)** — how the system is layered  
-2. **[planning.md](./planning.md)** — how multi-step work is modeled and automated  
-3. **[ontology.md](./ontology.md)** — formal vocabulary and namespace  
-4. **[design-decisions.md](./design-decisions.md)** — why (read in order: D1 → Dn)  
-5. **[roadmap.md](./roadmap.md)** — what is intentionally deferred  
+1. **[API.md](./API.md)** — what integrators can rely on in 0.1.x  
+2. **[architecture.md](./architecture.md)** — how the system is layered  
+3. **[planning.md](./planning.md)** — how multi-step work is modeled and automated  
+4. **[ontology.md](./ontology.md)** — formal vocabulary and namespace  
+5. **[design-decisions.md](./design-decisions.md)** — why (read in order: D1 → Dn)  
+6. **[roadmap.md](./roadmap.md)** — what is intentionally deferred  
 
 | Role | Start here |
 |------|------------|
-| New contributor | architecture → planning |
-| Embedding the library in an app | planning + architecture (boundaries) |
+| New contributor | API → architecture → planning |
+| Embedding the library in an app | API + planning + architecture (boundaries) |
 | Ontology / SPARQL work | ontology (+ [agsmo](https://github.com/sadnanalmanir/agsmo)) |
 | Design review | design-decisions (sequential) |
 | Product / scale planning | roadmap |

@@ -33,7 +33,7 @@ Do not start with Kubernetes, graph clusters, or multi-region. Start with a libr
 - [x] M5 multi-step planning with constraints  
 - [x] M5.1 Formal AGSMO ontology (separate repo + docs site; library uses `agsmo:` NS)  
 - [x] M5.2 Public library packaging (MIT, CodeMeta, GitHub **0.1.0**)  
-- [ ] M5.3 Library polish (API freeze notes, planning evals)  
+- [x] M5.3 Library polish (API freeze notes, optional `[agent]` extra)  
 - [ ] Optional M6 hybrid memory (vector + RDF) when retrieval quality demands it  
 
 **Exit criteria:** Clear public API; offline tests green; docs a stranger can follow.
