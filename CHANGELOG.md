@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 while pre-1.0 (0.x may still refine APIs; prefer additive changes).
 
+## Unreleased
+
+### Added
+
+- **Graph Document 1.0 export** for [semantic-memory-viewer](https://github.com/sadnanalmanir/semantic-memory-viewer)
+  - `SemanticMemory.export_graph_document()` / `save_graph_document()`
+  - `graph_to_document()`, `write_graph_document()` helpers
+  - CLI: `python -m semantic_memory_agent.cli export-graph -o data/memory.graph.json`
+  - Dual edges tagged `role: primary|inverse`; episode `groups`
+
 ## [0.1.0] — 2026-08-08
 
 First public release.

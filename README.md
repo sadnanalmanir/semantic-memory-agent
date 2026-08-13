@@ -67,6 +67,23 @@ python -m semantic_memory_agent.cli plan-demo
 pytest -q
 ```
 
+### Export for the graph viewer
+
+Produce [Graph Document 1.0](https://github.com/sadnanalmanir/semantic-memory-viewer/blob/main/docs/CONTRACT.md) JSON for [semantic-memory-viewer](https://github.com/sadnanalmanir/semantic-memory-viewer):
+
+```bash
+python -m semantic_memory_agent.cli export-graph --store data/memory.ttl -o data/memory.graph.json
+```
+
+```python
+from semantic_memory_agent import SemanticMemory
+
+mem = SemanticMemory(ontology_path="ontology/agsmo.ttl", store_path="data/memory.ttl")
+mem.save_graph_document("data/memory.graph.json", title="My session")
+```
+
+Then open the JSON in the viewer (Open JSON).
+
 ### Interactive agent
 
 ```bash
